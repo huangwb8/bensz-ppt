@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bensz PPT 3D 模型示例</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #020617; color: #e2e8f0; font: 16px system-ui, sans-serif; }
+    main { width: min(680px, 92vw); } #model { min-height: 360px; display: grid; place-items: center; border: 1px solid #334155; border-radius: 16px; background: linear-gradient(145deg, #0f172a, #1e293b); }
+    button { margin-top: 12px; padding: 8px 12px; border: 1px solid #475569; border-radius: 6px; background: #1e293b; color: inherit; }
+    #status { color: #93c5fd; }
+  </style>
+</head>
+<body>
+  <main><h1>3D 模型适配层</h1><div id="model" aria-live="polite">等待加载 glTF/GLB</div><button id="load">加载模型</button><p id="status">未加载</p></main>
+  <script type="module">
+    import { Model3DElement, Model3DController, Model3DRenderer, Model3DInteraction } from '../src/index.js';
+    const node = document.querySelector('#model');
+    const status = document.querySelector('#status');
+    const element = new Model3DElement({ src: './assets/example.glb', poster: '' });
+    const controller = new Model3DController(element, { renderer: new Model3DRenderer(node) });
+    const interaction = new Model3DInteraction({ element, controller });
+    interaction.attach(node);
+    controller.on('state', state => { status.textContent = `状态：${state}`; });
+    controller.on('error', error => { node.textContent = `3D 加载失败：${error.message}`; status.textContent = '已回退到错误状态，可设置 element.poster 作为静态海报'; });
+    document.querySelector('#load').onclick = () => controller.load({ onProgress: ratio => { status.textContent = `加载中：${Math.round(ratio * 100)}%`; } });
+  </script>
+</body>
+</html>

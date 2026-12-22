@@ -1,0 +1,25 @@
+{
+  "name": "bensz-ppt",
+  "version": "0.1.0",
+  "description": "Modular browser presentation editor core",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./model3d": {
+      "import": "./dist/model3d/index.js",
+      "types": "./dist/model3d/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/server.mjs",
+    "start": "node scripts/server.mjs",
+    "test": "node --test",
+    "benchmark": "node scripts/benchmark.mjs"
+  },
+  "files": ["dist", "examples", "docs", "types"],
+  "license": "MIT"
+}
